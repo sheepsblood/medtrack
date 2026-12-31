@@ -1,6 +1,45 @@
-import { STARTER_WEEK_PLAN, INITIAL_PANTRY_ITEMS } from '../data/mealPlan.js';
+import { STARTER_WEEK_PLAN, SWAP_LIBRARY, INITIAL_PANTRY_ITEMS } from '../data/mealPlan.js';
 
 const STORAGE_KEY = 'medtrack_state_v1';
+
+const MEAL_CARB_LOOKUP = (() => {
+  const map = {};
+  for (const day of STARTER_WEEK_PLAN) {
+    for (const slot of ['breakfast', 'lunch', 'dinner']) {
+      const meal = day[slot];
+      if (meal?.id && typeof meal.carbs === 'number') {
+        map[meal.id] = meal.carbs;
+      }
+    }
+  }
+  for (const slot of ['breakfast', 'lunch', 'dinner']) {
+    for (const meal of SWAP_LIBRARY[slot] || []) {
+      if (meal?.id && typeof meal.carbs === 'number') {
+        map[meal.id] = meal.carbs;
+      }
+    }
+  }
+  return map;
+})();
+
+function migrateWeekPlanCarbs(weekPlan) {
+  if (!Array.isArray(weekPlan) || weekPlan.length !== 7) return STARTER_WEEK_PLAN;
+  return weekPlan.map((day) => {
+    const nextDay = { ...day };
+    for (const slot of ['breakfast', 'lunch', 'dinner']) {
+      const meal = day[slot];
+      if (!meal) continue;
+      if (typeof meal.carbs !== 'number' || Number.isNaN(meal.carbs)) {
+        const lookup = MEAL_CARB_LOOKUP[meal.id];
+        nextDay[slot] = {
+          ...meal,
+          carbs: typeof lookup === 'number' ? lookup : 0,
+        };
+      }
+    }
+    return nextDay;
+  });
+}
 
 export function getTodayKey() {
   const d = new Date();
@@ -30,6 +69,8 @@ export function getDefaultState() {
       timeLabel: 'With morning or afternoon meal (2 hrs from meds)',
       dailyLog: {}, // { 'YYYY-MM-DD': { psyllium: boolean, waterOz: number, snack: boolean } }
     },
+    dailyCarbTarget: 120,
+    perMealCarbLimit: 45,
     weekPlan: STARTER_WEEK_PLAN,
     pantryItems: INITIAL_PANTRY_ITEMS,
     acquiredMap: {}, // { [itemId]: { acquiredQty: number, checked: boolean } }
@@ -54,7 +95,15 @@ export function loadAppState() {
         ...(parsed.psylliumReminder || {}),
         dailyLog: { ...(parsed.psylliumReminder?.dailyLog || {}) },
       },
-      weekPlan: Array.isArray(parsed.weekPlan) && parsed.weekPlan.length === 7 ? parsed.weekPlan : defaults.weekPlan,
+      dailyCarbTarget:
+        typeof parsed.dailyCarbTarget === 'number' && parsed.dailyCarbTarget > 0
+          ? parsed.dailyCarbTarget
+          : defaults.dailyCarbTarget,
+      perMealCarbLimit:
+        typeof parsed.perMealCarbLimit === 'number' && parsed.perMealCarbLimit > 0
+          ? parsed.perMealCarbLimit
+          : defaults.perMealCarbLimit,
+      weekPlan: migrateWeekPlanCarbs(parsed.weekPlan),
       pantryItems: Array.isArray(parsed.pantryItems) ? parsed.pantryItems : defaults.pantryItems,
       acquiredMap: parsed.acquiredMap || {},
       customGroceryItems: Array.isArray(parsed.customGroceryItems) ? parsed.customGroceryItems : [],
