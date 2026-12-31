@@ -14,7 +14,11 @@ export function calculateRequiredQuantities(days) {
       if (!meal || !Array.isArray(meal.ingredients)) continue;
       for (const ing of meal.ingredients) {
         if (!ing.itemId) continue;
-        totals[ing.itemId] = (totals[ing.itemId] || 0) + Number(ing.qty || 0);
+        if (ing.enabled === false) continue;
+        if (ing.groceryExcluded === true) continue;
+        const qty = Number(ing.qty || 0);
+        if (qty <= 0) continue;
+        totals[ing.itemId] = (totals[ing.itemId] || 0) + qty;
       }
     }
   }
