@@ -1,0 +1,20 @@
+{
+  "name": "MedTrack — Mediterranean Diet & Smart Grocery",
+  "short_name": "MedTrack",
+  "description": "Low-effort Mediterranean diet meal planner, smart store-matched grocery list, and dual-mode AI vision scanner tailored for Type 2 Diabetes & LDL cholesterol.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F3",
+  "theme_color": "#234E3F",
+  "categories": ["health", "food", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
