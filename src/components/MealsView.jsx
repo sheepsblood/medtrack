@@ -13,7 +13,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import NutritionBadge from './NutritionBadge.jsx';
+import NutritionBadge, { CarbBadge } from './NutritionBadge.jsx';
 import { SWAP_LIBRARY } from '../data/mealPlan.js';
 import { PSYLLIUM_DISCLAIMER, countTunaMealsInWeek, isTunaItem } from '../data/exclusions.js';
 
@@ -30,6 +30,8 @@ export default function MealsView({
   dailyLog,
   onToggleDailyRoutine,
   todayKey,
+  dailyCarbTarget = 120,
+  perMealCarbLimit = 45,
 }) {
   const [selectedDayIndex, setSelectedDayIndex] = useState(0);
   const [swapTarget, setSwapTarget] = useState(null); // { dayIndex, slot }
@@ -43,6 +45,22 @@ export default function MealsView({
     (day.lunch?.fiberG || 0) +
     (day.dinner?.fiberG || 0) +
     (todayRoutine.psyllium ? 4 : 0);
+  const dailyCarbs =
+    (day.breakfast?.carbs || 0) +
+    (day.lunch?.carbs || 0) +
+    (day.dinner?.carbs || 0);
+  const dailyNetCarbs = Math.max(0, dailyCarbs - dailyFiber);
+  const carbTarget = Number(dailyCarbTarget) > 0 ? Number(dailyCarbTarget) : 120;
+  const carbRatio = dailyCarbs / carbTarget;
+  const carbPct = Math.min(100, Math.round(carbRatio * 100));
+  const carbBarClass =
+    carbRatio > 1 ? 'bg-[#F06B6B]' : carbRatio >= 0.85 ? 'bg-[#F4C465]' : 'bg-[#7DD3A8]';
+  const carbStatusLabel =
+    carbRatio > 1
+      ? 'Over daily target'
+      : carbRatio >= 0.85
+      ? 'Near daily target'
+      : 'Within low-GI target';
 
   const cookingSessions = weekPlan.reduce((acc, d) => {
     for (const s of ['breakfast', 'lunch', 'dinner']) {
@@ -91,15 +109,35 @@ export default function MealsView({
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
           <div className="rounded-xl bg-white/10 px-2 py-2">
             <div className="text-base font-bold tabular-nums">{dailyFiber}g</div>
-            <div className="text-[10px] text-[#D5E6DF]">Est. Fiber Today</div>
+            <div className="text-[10px] text-[#D5E6DF]">Daily Fiber</div>
+          </div>
+          <div className="rounded-xl bg-white/10 px-2 py-2">
+            <div className="text-base font-bold tabular-nums">{dailyCarbs}g</div>
+            <div className="text-[10px] text-[#D5E6DF]">Daily Carbs</div>
           </div>
           <div className="rounded-xl bg-white/10 px-2 py-2">
             <div className="text-base font-bold tabular-nums">{tunaCount}×</div>
             <div className="text-[10px] text-[#D5E6DF]">Tuna / Week</div>
           </div>
-          <div className="rounded-xl bg-white/10 px-2 py-2">
-            <div className="text-base font-bold tabular-nums">0</div>
-            <div className="text-[10px] text-[#D5E6DF]">Exclusions Used</div>
+        </div>
+
+        {/* Daily Carb Target Progress Bar */}
+        <div className="mt-3 rounded-xl bg-white/10 px-3 py-2.5">
+          <div className="flex items-center justify-between gap-2 text-[11px]">
+            <span className="font-semibold text-white">Daily Carbs Target</span>
+            <span className="font-bold tabular-nums text-white">
+              {dailyCarbs}g / {carbTarget}g
+            </span>
+          </div>
+          <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-white/15">
+            <div
+              className={`h-full rounded-full transition-all duration-300 ${carbBarClass}`}
+              style={{ width: `${carbPct}%` }}
+            />
+          </div>
+          <div className="mt-1.5 flex items-center justify-between gap-2 text-[10px] text-[#D5E6DF]">
+            <span className="tabular-nums font-medium">{dailyNetCarbs}g net carbs today</span>
+            <span>{carbStatusLabel}</span>
           </div>
         </div>
       </section>
@@ -283,9 +321,17 @@ export default function MealsView({
                     <NutritionBadge key={tag} tag={tag} compact />
                   ))}
                 </div>
-                <span className="text-[11px] font-semibold text-[#1B2421] tabular-nums">
-                  ~{meal.fiberG || 6}g fiber
-                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="rounded-full border border-[#E7E2D8] bg-[#FAF8F3] px-2 py-0.5 text-[10px] font-semibold text-[#1B2421] tabular-nums">
+                    ~{meal.fiberG || 0}g fiber
+                  </span>
+                  <CarbBadge
+                    carbs={meal.carbs || 0}
+                    fiberG={meal.fiberG || 0}
+                    perMealCarbLimit={perMealCarbLimit}
+                    compact
+                  />
+                </div>
               </div>
             </article>
           );
@@ -343,15 +389,28 @@ export default function MealsView({
                       </span>
                     </div>
                     <p className="mt-1 text-xs text-[#52605B]">{option.summary}</p>
-                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                      {(option.tags || []).map((tag) => (
-                        <NutritionBadge key={tag} tag={tag} compact />
-                      ))}
-                      {overTunaLimit && (
-                        <span className="rounded-full bg-[#FEF3DF] px-2 py-0.5 text-[10px] font-semibold text-[#8C4A0E] border border-[#F3D9A6]">
-                          Already {tunaCount} tuna meals/wk
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {(option.tags || []).map((tag) => (
+                          <NutritionBadge key={tag} tag={tag} compact />
+                        ))}
+                        {overTunaLimit && (
+                          <span className="rounded-full bg-[#FEF3DF] px-2 py-0.5 text-[10px] font-semibold text-[#8C4A0E] border border-[#F3D9A6]">
+                            Already {tunaCount} tuna meals/wk
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="rounded-full border border-[#E7E2D8] bg-[#FAF8F3] px-2 py-0.5 text-[10px] font-semibold text-[#1B2421] tabular-nums">
+                          ~{option.fiberG || 0}g fiber
                         </span>
-                      )}
+                        <CarbBadge
+                          carbs={option.carbs || 0}
+                          fiberG={option.fiberG || 0}
+                          perMealCarbLimit={perMealCarbLimit}
+                          compact
+                        />
+                      </div>
                     </div>
                   </button>
                 );
