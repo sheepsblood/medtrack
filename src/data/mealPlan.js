@@ -20,6 +20,7 @@ export const STARTER_WEEK_PLAN = [
       prepTime: '2 min',
       effort: 'No-Cook',
       fiberG: 8,
+      carbs: 23,
       satFatG: 0.5,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -36,6 +37,7 @@ export const STARTER_WEEK_PLAN = [
       prepTime: '5 min',
       effort: 'No-Cook',
       fiberG: 11,
+      carbs: 43,
       satFatG: 1.5,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -56,6 +58,7 @@ export const STARTER_WEEK_PLAN = [
       batchId: 'BATCH-1',
       batchLabel: 'Batch-Prep #1 — makes 3 servings',
       fiberG: 8,
+      carbs: 32,
       satFatG: 1.5,
       tags: ['Low-GI', 'Batch-Prep'],
       ingredients: [
@@ -81,6 +84,7 @@ export const STARTER_WEEK_PLAN = [
       prepTime: '0 min (pre-made)',
       effort: 'No-Cook',
       fiberG: 11,
+      carbs: 43,
       satFatG: 1,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -101,6 +105,7 @@ export const STARTER_WEEK_PLAN = [
       leftoverOf: 'BATCH-1',
       leftoverLabel: 'Leftover from Sun Batch #1',
       fiberG: 8,
+      carbs: 32,
       satFatG: 1.5,
       tags: ['Low-GI', 'Leftover'],
       ingredients: [], // accounted for in Batch #1
@@ -112,6 +117,7 @@ export const STARTER_WEEK_PLAN = [
       prepTime: '5 min',
       effort: 'No-Cook',
       fiberG: 9,
+      carbs: 34,
       satFatG: 1,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -137,6 +143,7 @@ export const STARTER_WEEK_PLAN = [
       prepTime: '2 min',
       effort: 'No-Cook',
       fiberG: 7,
+      carbs: 23,
       satFatG: 0.5,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -155,6 +162,7 @@ export const STARTER_WEEK_PLAN = [
       leftoverOf: 'BATCH-1',
       leftoverLabel: 'Leftover from Sun Batch #1',
       fiberG: 8,
+      carbs: 34,
       satFatG: 1.5,
       tags: ['Low-GI', 'Leftover', 'No-Cook'],
       ingredients: [
@@ -172,6 +180,7 @@ export const STARTER_WEEK_PLAN = [
       batchId: 'BATCH-2',
       batchLabel: 'Batch-Prep #2 — makes 4 servings',
       fiberG: 14,
+      carbs: 41,
       satFatG: 0.5,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'Batch-Prep'],
       ingredients: [
@@ -196,6 +205,7 @@ export const STARTER_WEEK_PLAN = [
       prepTime: '0 min (pre-made)',
       effort: 'No-Cook',
       fiberG: 11,
+      carbs: 43,
       satFatG: 1,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -215,6 +225,7 @@ export const STARTER_WEEK_PLAN = [
       leftoverOf: 'BATCH-2',
       leftoverLabel: 'Leftover from Tue Batch #2',
       fiberG: 15,
+      carbs: 48,
       satFatG: 1,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'Leftover'],
       ingredients: [
@@ -229,6 +240,7 @@ export const STARTER_WEEK_PLAN = [
       prepTime: '5 min',
       effort: 'No-Cook',
       fiberG: 9,
+      carbs: 34,
       satFatG: 2,
       tags: ['Low-GI', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -255,6 +267,7 @@ export const STARTER_WEEK_PLAN = [
       prepTime: '2 min',
       effort: 'No-Cook',
       fiberG: 9,
+      carbs: 21,
       satFatG: 0.5,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -273,6 +286,7 @@ export const STARTER_WEEK_PLAN = [
       leftoverOf: 'BATCH-2',
       leftoverLabel: 'Leftover from Tue Batch #2',
       fiberG: 16,
+      carbs: 53,
       satFatG: 0.5,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'Leftover'],
       ingredients: [{ itemId: 'sprouted_bread', qty: 0.1 }],
@@ -284,6 +298,7 @@ export const STARTER_WEEK_PLAN = [
       prepTime: '5 min',
       effort: 'No-Cook',
       fiberG: 10,
+      carbs: 27,
       satFatG: 1.5,
       tags: ['Low-GI', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -307,6 +322,7 @@ export const STARTER_WEEK_PLAN = [
       prepTime: '0 min (pre-made)',
       effort: 'No-Cook',
       fiberG: 10,
+      carbs: 42,
       satFatG: 1,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -324,6 +340,7 @@ export const STARTER_WEEK_PLAN = [
       prepTime: '5 min',
       effort: 'No-Cook',
       fiberG: 11,
+      carbs: 37,
       satFatG: 1.5,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -344,6 +361,7 @@ export const STARTER_WEEK_PLAN = [
       leftoverOf: 'BATCH-2',
       leftoverLabel: 'Leftover from Tue Batch #2',
       fiberG: 15,
+      carbs: 43,
       satFatG: 0.5,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'Leftover'],
       ingredients: [
@@ -365,6 +383,7 @@ export const STARTER_WEEK_PLAN = [
       prepTime: '2 min',
       effort: 'No-Cook',
       fiberG: 7,
+      carbs: 22,
       satFatG: 0.5,
       tags: ['Low-GI', 'LDL-Lowering', 'No-Cook'],
       ingredients: [
@@ -381,6 +400,7 @@ export const STARTER_WEEK_PLAN = [
       prepTime: '5 min',
       effort: 'No-Cook',
       fiberG: 9,
+      carbs: 33,
       satFatG: 1.5,
       tags: ['Low-GI', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -397,6 +417,7 @@ export const STARTER_WEEK_PLAN = [
       prepTime: '5 min',
       effort: 'No-Cook',
       fiberG: 10,
+      carbs: 37,
       satFatG: 1.5,
       tags: ['Low-GI', 'LDL-Lowering', 'No-Cook'],
       ingredients: [
@@ -436,6 +457,7 @@ export const SWAP_LIBRARY = {
       prepTime: '2 min',
       effort: 'No-Cook',
       fiberG: 6,
+      carbs: 14,
       satFatG: 0.5,
       tags: ['Low-GI', 'LDL-Lowering', 'No-Cook'],
       ingredients: [
@@ -452,6 +474,7 @@ export const SWAP_LIBRARY = {
       prepTime: '4 min',
       effort: 'No-Cook',
       fiberG: 11,
+      carbs: 31,
       satFatG: 1,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -468,6 +491,7 @@ export const SWAP_LIBRARY = {
       prepTime: '0 min (pre-made)',
       effort: 'No-Cook',
       fiberG: 11,
+      carbs: 43,
       satFatG: 1,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -485,6 +509,7 @@ export const SWAP_LIBRARY = {
       prepTime: '3 min',
       effort: 'No-Cook',
       fiberG: 7,
+      carbs: 22,
       satFatG: 0.5,
       tags: ['Low-GI', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -503,6 +528,7 @@ export const SWAP_LIBRARY = {
       prepTime: '4 min',
       effort: 'No-Cook',
       fiberG: 9,
+      carbs: 26,
       satFatG: 1,
       tags: ['Low-GI', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -520,6 +546,7 @@ export const SWAP_LIBRARY = {
       prepTime: '5 min',
       effort: 'No-Cook',
       fiberG: 10,
+      carbs: 34,
       satFatG: 1,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -538,6 +565,7 @@ export const SWAP_LIBRARY = {
       prepTime: '4 min',
       effort: 'No-Cook',
       fiberG: 11,
+      carbs: 35,
       satFatG: 1,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -555,6 +583,7 @@ export const SWAP_LIBRARY = {
       prepTime: '3 min',
       effort: 'No-Cook',
       fiberG: 8,
+      carbs: 21,
       satFatG: 1.5,
       tags: ['Low-GI', 'LDL-Lowering', 'No-Cook'],
       ingredients: [
@@ -574,6 +603,7 @@ export const SWAP_LIBRARY = {
       prepTime: '5 min',
       effort: 'No-Cook',
       fiberG: 14,
+      carbs: 40,
       satFatG: 1.5,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -592,6 +622,7 @@ export const SWAP_LIBRARY = {
       prepTime: '5 min',
       effort: 'No-Cook',
       fiberG: 11,
+      carbs: 31,
       satFatG: 1.5,
       tags: ['Low-GI', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -609,6 +640,7 @@ export const SWAP_LIBRARY = {
       prepTime: '5 min',
       effort: 'No-Cook',
       fiberG: 10,
+      carbs: 44,
       satFatG: 1,
       tags: ['Low-GI', 'LDL-Lowering', 'High Soluble Fiber', 'No-Cook'],
       ingredients: [
@@ -626,6 +658,7 @@ export const SWAP_LIBRARY = {
       prepTime: '6 min',
       effort: 'No-Cook',
       fiberG: 8,
+      carbs: 21,
       satFatG: 1.5,
       tags: ['Low-GI', 'No-Cook'],
       ingredients: [
