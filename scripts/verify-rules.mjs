@@ -39,6 +39,10 @@ for (const day of STARTER_WEEK_PLAN) {
     if (!meal) continue;
     checkText(`${day.dayName}.${slot}.title`, meal.title);
     checkText(`${day.dayName}.${slot}.summary`, meal.summary);
+    if (typeof meal.carbs !== 'number' || Number.isNaN(meal.carbs) || meal.carbs < 0) {
+      console.error(`❌ CARB DATA MISSING in ${day.dayName}.${slot} (${meal.id})`);
+      failures += 1;
+    }
   }
 }
 
@@ -54,6 +58,10 @@ for (const [slot, options] of Object.entries(SWAP_LIBRARY)) {
   for (const opt of options) {
     checkText(`SWAP_LIBRARY.${slot}.${opt.id}.title`, opt.title);
     checkText(`SWAP_LIBRARY.${slot}.${opt.id}.summary`, opt.summary);
+    if (typeof opt.carbs !== 'number' || Number.isNaN(opt.carbs) || opt.carbs < 0) {
+      console.error(`❌ CARB DATA MISSING in SWAP_LIBRARY.${slot}.${opt.id}`);
+      failures += 1;
+    }
   }
 }
 
