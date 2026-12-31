@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#234E3F"/>
+  <circle cx="256" cy="256" r="168" fill="#2D624F" stroke="#DCE8E2" stroke-opacity="0.25" stroke-width="4"/>
+  <!-- Stylized olive branch & bowl -->
+  <path d="M138 282C138 347.17 190.83 400 256 400C321.17 400 374 347.17 374 282H138Z" fill="#FAF8F3"/>
+  <path d="M168 258C186 210 226 178 274 172C264 218 232 252 168 258Z" fill="#A7D4BD"/>
+  <path d="M242 254C268 202 314 172 356 178C336 226 296 254 242 254Z" fill="#7AB898"/>
+  <circle cx="258" cy="144" r="22" fill="#E8B968"/>
+  <path d="M180 318H332" stroke="#234E3F" stroke-opacity="0.18" stroke-width="8" stroke-linecap="round"/>
+</svg>
