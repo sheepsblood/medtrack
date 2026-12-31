@@ -70,9 +70,54 @@ export default function App() {
   // Meal Planner handlers
   const handleSwapMeal = (dayIndex, slot, replacementMeal) => {
     setAppState((prev) => {
+      const clonedMeal = {
+        ...replacementMeal,
+        ingredients: (replacementMeal.ingredients || []).map((ing) => ({
+          ...ing,
+          enabled: true,
+        })),
+      };
       const nextPlan = prev.weekPlan.map((day, idx) =>
-        idx === dayIndex ? { ...day, [slot]: replacementMeal } : day
+        idx === dayIndex ? { ...day, [slot]: clonedMeal } : day
       );
+      return { ...prev, weekPlan: nextPlan };
+    });
+  };
+
+  const handleToggleIngredient = (dayIndex, slot, ingredientId) => {
+    setAppState((prev) => {
+      const nextPlan = prev.weekPlan.map((day, idx) => {
+        if (idx !== dayIndex) return day;
+        const meal = day[slot];
+        if (!meal) return day;
+        return {
+          ...day,
+          [slot]: {
+            ...meal,
+            ingredients: (meal.ingredients || []).map((ing) =>
+              ing.id === ingredientId ? { ...ing, enabled: ing.enabled === false } : ing
+            ),
+          },
+        };
+      });
+      return { ...prev, weekPlan: nextPlan };
+    });
+  };
+
+  const handleResetMealIngredients = (dayIndex, slot) => {
+    setAppState((prev) => {
+      const nextPlan = prev.weekPlan.map((day, idx) => {
+        if (idx !== dayIndex) return day;
+        const meal = day[slot];
+        if (!meal) return day;
+        return {
+          ...day,
+          [slot]: {
+            ...meal,
+            ingredients: (meal.ingredients || []).map((ing) => ({ ...ing, enabled: true })),
+          },
+        };
+      });
       return { ...prev, weekPlan: nextPlan };
     });
   };
@@ -282,11 +327,13 @@ export default function App() {
               weekPlan={appState.weekPlan}
               onSwapMeal={handleSwapMeal}
               onResetPlan={handleResetPlan}
+              onToggleIngredient={handleToggleIngredient}
+              onResetMealIngredients={handleResetMealIngredients}
               dailyLog={appState.psylliumReminder.dailyLog}
               onToggleDailyRoutine={handleToggleDailyRoutine}
               todayKey={todayKey}
               dailyCarbTarget={appState.dailyCarbTarget}
-              perMealCarbLimit={appState.perMealCarbLimit}
+              perMealNetCarbLimit={appState.perMealNetCarbLimit}
             />
           )}
 
