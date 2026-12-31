@@ -23,8 +23,15 @@ export default function SettingsModal({
 
   if (!isOpen) return null;
 
-  const { selectedStoreId, preferStoreBrands, brandOverrides, apiConfig, psylliumReminder } =
-    appState;
+  const {
+    selectedStoreId,
+    preferStoreBrands,
+    brandOverrides,
+    apiConfig,
+    psylliumReminder,
+    dailyCarbTarget = 120,
+    perMealCarbLimit = 45,
+  } = appState;
 
   const handleImportFile = async (e) => {
     const file = e.target.files?.[0];
@@ -115,6 +122,48 @@ export default function SettingsModal({
                 />
               </button>
             </label>
+          </section>
+
+          {/* Carb Targets */}
+          <section className="rounded-2xl border border-[#E7E2D8] bg-white p-3.5 space-y-2.5">
+            <h3 className="text-sm font-bold text-[#1B2421]">Carb Targets</h3>
+            <p className="text-[11px] text-[#52605B]">
+              Controls the daily carb progress bar and meal badge colors (Green ≤ limit−10g, Amber up to limit, Red above limit).
+            </p>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-[11px] font-semibold text-[#52605B]">
+                  Daily Carb Target (g)
+                </label>
+                <input
+                  type="number"
+                  min="30"
+                  max="400"
+                  value={dailyCarbTarget}
+                  onChange={(e) => {
+                    const val = Math.max(30, Number(e.target.value) || 120);
+                    onUpdateState({ dailyCarbTarget: val });
+                  }}
+                  className="mt-0.5 w-full rounded-xl border border-[#D8D1C4] bg-[#FAF8F3] px-3 py-2 text-xs tabular-nums outline-none focus:border-[#234E3F]"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] font-semibold text-[#52605B]">
+                  Per-Meal Carb Limit (g)
+                </label>
+                <input
+                  type="number"
+                  min="15"
+                  max="150"
+                  value={perMealCarbLimit}
+                  onChange={(e) => {
+                    const val = Math.max(15, Number(e.target.value) || 45);
+                    onUpdateState({ perMealCarbLimit: val });
+                  }}
+                  className="mt-0.5 w-full rounded-xl border border-[#D8D1C4] bg-[#FAF8F3] px-3 py-2 text-xs tabular-nums outline-none focus:border-[#234E3F]"
+                />
+              </div>
+            </div>
           </section>
 
           {/* Custom Brand Overrides */}
