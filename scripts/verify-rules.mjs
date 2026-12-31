@@ -32,8 +32,43 @@ for (const storeId of ['hannaford', 'market_basket', 'walmart', 'any']) {
   }
 }
 
-// 3. Check 7-Day Starter Plan
+function verifyMealIngredients(context, meal) {
+  if (!Array.isArray(meal.ingredients) || meal.ingredients.length === 0) {
+    console.error(`❌ INGREDIENT ARRAY MISSING in ${context}`);
+    failures += 1;
+    return;
+  }
+  let carbSum = 0;
+  let fiberSum = 0;
+  for (const ing of meal.ingredients) {
+    checkText(`${context}.ingredient.${ing.id}`, ing.name || '');
+    if (
+      typeof ing.id !== 'string' ||
+      typeof ing.name !== 'string' ||
+      typeof ing.amount !== 'string' ||
+      typeof ing.carbs !== 'number' ||
+      typeof ing.fiber !== 'number' ||
+      typeof ing.enabled !== 'boolean'
+    ) {
+      console.error(`❌ INVALID INGREDIENT SCHEMA in ${context}.${ing.id}`);
+      failures += 1;
+    }
+    carbSum += ing.carbs;
+    fiberSum += ing.fiber;
+  }
+  if (carbSum !== meal.carbs) {
+    console.error(`❌ CARB SUM MISMATCH in ${context}: ingredients=${carbSum} vs meal.carbs=${meal.carbs}`);
+    failures += 1;
+  }
+  if (fiberSum !== meal.fiberG) {
+    console.error(`❌ FIBER SUM MISMATCH in ${context}: ingredients=${fiberSum} vs meal.fiberG=${meal.fiberG}`);
+    failures += 1;
+  }
+}
+
+// 3. Check 7-Day Starter Plan (under 75g total carbs/day + exact ingredient sums)
 for (const day of STARTER_WEEK_PLAN) {
+  let dayCarbs = 0;
   for (const slot of ['breakfast', 'lunch', 'dinner']) {
     const meal = day[slot];
     if (!meal) continue;
@@ -43,6 +78,12 @@ for (const day of STARTER_WEEK_PLAN) {
       console.error(`❌ CARB DATA MISSING in ${day.dayName}.${slot} (${meal.id})`);
       failures += 1;
     }
+    verifyMealIngredients(`${day.dayName}.${slot}`, meal);
+    dayCarbs += meal.carbs;
+  }
+  if (dayCarbs >= 75) {
+    console.error(`❌ DAILY CARB CEILING EXCEEDED on ${day.dayName}: ${dayCarbs}g (must be < 75g)`);
+    failures += 1;
   }
 }
 
@@ -62,6 +103,7 @@ for (const [slot, options] of Object.entries(SWAP_LIBRARY)) {
       console.error(`❌ CARB DATA MISSING in SWAP_LIBRARY.${slot}.${opt.id}`);
       failures += 1;
     }
+    verifyMealIngredients(`SWAP_LIBRARY.${slot}.${opt.id}`, opt);
   }
 }
 
