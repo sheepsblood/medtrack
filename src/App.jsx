@@ -285,6 +285,8 @@ export default function App() {
               dailyLog={appState.psylliumReminder.dailyLog}
               onToggleDailyRoutine={handleToggleDailyRoutine}
               todayKey={todayKey}
+              dailyCarbTarget={appState.dailyCarbTarget}
+              perMealCarbLimit={appState.perMealCarbLimit}
             />
           )}
 
