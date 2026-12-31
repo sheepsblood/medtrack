@@ -1,10 +1,17 @@
 import { NUTRITION_TAG_META } from '../data/exclusions.js';
 
-export function getCarbTone(carbs = 0, perMealCarbLimit = 45) {
-  const limit = Number(perMealCarbLimit) > 0 ? Number(perMealCarbLimit) : 45;
-  const greenMax = Math.max(0, limit - 10);
+/**
+ * Net Carb tone thresholds:
+ * - Default limit = 18g net carbs:
+ *   - Green: <= 15g net (limit - 3)
+ *   - Amber: 16g - 18g net
+ *   - Red/Coral: > 18g net
+ */
+export function getNetCarbTone(netCarbs = 0, perMealNetCarbLimit = 18) {
+  const limit = Number(perMealNetCarbLimit) > 0 ? Number(perMealNetCarbLimit) : 18;
+  const greenMax = Math.max(0, limit - 3);
 
-  if (carbs <= greenMax) {
+  if (netCarbs <= greenMax) {
     return {
       level: 'optimal',
       bg: 'bg-[#E6F2EC]',
@@ -13,7 +20,7 @@ export function getCarbTone(carbs = 0, perMealCarbLimit = 45) {
       dot: 'bg-[#1F7A5A]',
     };
   }
-  if (carbs <= limit) {
+  if (netCarbs <= limit) {
     return {
       level: 'moderate',
       bg: 'bg-[#FEF3DF]',
@@ -31,20 +38,20 @@ export function getCarbTone(carbs = 0, perMealCarbLimit = 45) {
   };
 }
 
-export function CarbBadge({ carbs = 0, fiberG = 0, perMealCarbLimit = 45, compact = false }) {
+export function CarbBadge({ carbs = 0, fiberG = 0, perMealNetCarbLimit = 18, compact = false }) {
   const totalCarbs = Math.max(0, Number(carbs) || 0);
   const netCarbs = Math.max(0, totalCarbs - (Number(fiberG) || 0));
-  const tone = getCarbTone(totalCarbs, perMealCarbLimit);
+  const tone = getNetCarbTone(netCarbs, perMealNetCarbLimit);
 
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-full border font-semibold tabular-nums whitespace-nowrap ${tone.bg} ${tone.text} ${tone.border} ${
         compact ? 'px-2 py-0.5 text-[10px] leading-tight' : 'px-2.5 py-0.5 text-[11px] leading-tight'
       }`}
-      title={`Total carbs: ${totalCarbs}g • Net carbs (minus fiber): ${netCarbs}g`}
+      title={`Net carbs: ${netCarbs}g • Total carbs: ${totalCarbs}g • Fiber: ${fiberG}g`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${tone.dot}`} />
-      {totalCarbs}g carbs · {netCarbs}g net
+      {netCarbs}g net · {totalCarbs}g total
     </span>
   );
 }
